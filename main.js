@@ -48,7 +48,7 @@ function attack3D() {
     chests.forEach(c => {
         if (!c.opened && playerObj.position.distanceTo(c.mesh.position) < 3.5) {
             c.opened = true;
-            c.mesh.material.color.setHex(0x333333);
+            c.baseMesh.material.color.setHex(0x333333);
             stats.gold += 25;
         }
     });
@@ -130,7 +130,7 @@ function animate() {
 
         // Ruch i atak wrogów 3D
         enemies.forEach(en => {
-            if (en.mesh.position.y > (en.isBoss ? 2.1 : 0.8)) en.mesh.position.y -= 0.05;
+            mesh.position.y > 0) en.mesh.position.y = Math.max(0, en.mesh.position.y - 0.05);
             let dist = playerObj.position.distanceTo(en.mesh.position);
             if (dist < (en.isBoss ? 28 : 18) && dist > (en.isBoss ? 3.2 : 1.8)) {
                 let dir = new THREE.Vector3().subVectors(playerObj.position, en.mesh.position).normalize();
