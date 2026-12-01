@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Cienie Doliny 3D - RPG</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cloudflare.com"></script>
+</head>
+<body>
+    <div id="ui-layer">
+        <div class="hud-top">
+            <div class="stats-box">
+                <div>Poziom: <span id="lvl-val">1</span> | Atak: <span id="atk-val">20</span></div>
+                <div class="bar-label">HP: <span id="hp-text">100/100</span></div>
+                <div class="bar-bg"><div class="hp-bar" id="hp-bar"></div></div>
+                <div class="bar-label">XP: <span id="xp-text">0/50</span></div>
+                <div class="bar-bg"><div class="xp-bar" id="xp-bar"></div></div>
+            </div>
+            <div class="inv-box">
+                <div>💰 Złoto: <span id="gold-val">10</span></div>
+                <div>🧪 Mikstury: <span id="pot-val">2</span> [H]</div>
+                <div class="quest">Cel: Pokonaj Fioletowego Bossa 3D na północy</div>
+            </div>
+        </div>
+        <div class="controls">
+            <b>WASD / Strzałki</b>: Ruch | <b>SPACJA / Klik</b>: Atak | <b>H</b>: Leczenie | <b>E</b>: Kup miksturę przy ognisku (20 złota)
+        </div>
+    </div>
+
+    <div id="overlay">
+        <h1 id="ov-title">CIENIE DOLINY 3D</h1>
+        <p id="ov-desc">Przemierzaj trójwymiarowy las, zdobywaj poziomy i pokonaj Władcę Mroku!</p>
+        <button id="start-btn" onclick="startGame()">GRAJ W 3D</button>
+    </div>
+
+    <script src="world3d.js"></script>
+    <script src="entities3d.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
